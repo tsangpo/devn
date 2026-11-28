@@ -44,7 +44,7 @@ jobs:
           name: npm-package
           path: release/devn.tgz*
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
   binaries:
     needs: pack
     strategy:
@@ -84,7 +84,7 @@ jobs:
           path: |
             release/*.tar.gz*
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
   publish:
     needs: [pack, binaries]
     if: >-
@@ -141,6 +141,8 @@ jobs:
             release/SHA256SUMS
             release/devn.rb
           if-no-files-found: error
+          # Only verify-homebrew in this run downloads these.
+          retention-days: 1
   verify-homebrew:
     needs: publish
     if: ${{ !cancelled() && needs.publish.result == 'success' }}
